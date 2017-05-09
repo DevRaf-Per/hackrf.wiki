@@ -51,7 +51,12 @@ If the firmware installed in SPI flash has been damaged or if you are programmin
 
 
 ## Obtaining DFU-Util
-On fresh installs of your OS, you may need obtain a copy of DFU-Util. The canonical reference can be found [here on the dfu-util source forge build page](http://dfu-util.sourceforge.net/build.html).
+On fresh installs of your OS, you may need obtain a copy of DFU-Util. For most Linux distributions it should be available as a package, for example on Debian/Ubuntu
+```
+sudo apt-get install dfu-util
+```
+
+If you are using a platform without a dfu-util package, build instruction can be found [here on the dfu-util source forge build page](http://dfu-util.sourceforge.net/build.html).
 
 	cd ~
 	sudo apt-get build-dep dfu-util
