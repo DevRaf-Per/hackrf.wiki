@@ -35,6 +35,17 @@ After creating the rules file you can either reboot or run the command `udevadm 
 
 If you are using PyBOMBS, note that the HackRF recipe intentionally [does not install the udev rules](https://github.com/gnuradio/recipes/commit/a031078a52c038fc083dd3c107ef87df91803479#diff-8f163181a125b81f4d01e17217e471f3) to [avoid installation failures](https://github.com/mossmann/hackrf/issues/190) when run as non-root.
 
+### Power saving and USB autosuspend
+
+A common problem for laptop users could power management enabling USB autosuspend, which is likely if `hackrf_info` returns an error of `hackrf_open() failed: Input/Output Error (-1000)` on the first execution, and works if you run it a second time directly afterwards. This can be confirmed by running `LIBUSB_DEBUG=3 hackrf_info` and checking that the error is a `broken pipe`.
+
+To fix this, you need to disable USB autosuspend for HackRF. If you use the TLP power manageryou can add the HackRF USB VID/PIDs to the `USB_BLACKLIST` line in `/etc/default/tlp`:
+
+```
+USB_BLACKLIST="1d50:604b 1d50:6089 1d50:cc15 1fc9:000c"
+```
+and restart TLP using `tlp restart`
+
 ### hackrf kernel module
 
 If the command `hackrf_info` failed with "hackrf_open() .. HACKRF_ERROR_NOT_FOUND" error message, this could be also a problem of a kernel driver. Some ubuntu versions, like Ubuntu 15.04 with installed gnuradio has a kernel driver pre-installed. In this case you probably will get some syslog kernel messages like:
@@ -57,16 +68,6 @@ blacklist hackrf
 ```
 
 After a system-restart, to get the updated modprobe working, the hackrf worked under ubuntu 15.04 with the upstream packages (Firmware version: 2014.08.1) out-of-the-box.
-
-### USB autosuspend
-Another problem could be enabled USB autosuspend, which is likely if `hackrf_info` returns an error on the first execution, and works if you execute it a second time directly after. In this case, you should see a `broken pipe` error if run you run it with LIBUSB_DEBUG=3.
-To fix this, you need to disable USB autosuspend. If you use a power manager like tlp, make sure to add the usbids to `USB_BLACKLIST`:
-
-```
-USB_BLACKLIST="1d50:604b 1d50:6089 1d50:cc15 1fc9:000c"
-```
-and restart tlp afterwards.
-
 
 ## hackrf_set_sample_rate fails
 
