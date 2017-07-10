@@ -27,6 +27,19 @@ hackrf_operacake -o 24 -a 1 -b 2
 ```
 is invalid as it attempts to connect both inputs to bank A.
 
+The available ports are:
+
+Port|Number
+----|------
+PA1|0
+PA2|1
+PA3|2
+PA4|3
+PB1|4
+PB2|5
+PB3|6
+PB4|7
+
 ### Opera Glasses
 As no other software is opera cake aware, it is possible to pre-configure HackRF to support frequency bands and have opera cake automatically switch antenna when the radio retunes.  The bands are specified in priority order, the final band specified will be used for frequencies not covered by the other bands specified.
 
