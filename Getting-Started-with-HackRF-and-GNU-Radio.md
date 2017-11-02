@@ -14,7 +14,7 @@ Now you can use programs such as gnuradio-companion or gqrx to start experimenti
 
 **Alternative: GNU Radio Live SDR Environment**
 
-The [GNU Radio Live SDR Environment](http://gnuradio.org/redmine/projects/gnuradio/wiki/GNURadioLiveDVD) is another nice bootable Linux .iso with support for HackRF and, of course, GNU Radio.
+The [GNU Radio Live SDR Environment](https://wiki.gnuradio.org/index.php/GNU_Radio_Live_SDR_Environment) is another nice bootable Linux .iso with support for HackRF and, of course, GNU Radio.
 
 ## Software Setup
 
