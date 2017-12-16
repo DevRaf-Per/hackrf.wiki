@@ -10,7 +10,7 @@ To update the firmware on a working HackRF One, use the hackrf_spiflash program:
 
     hackrf_spiflash -w hackrf_one_usb.bin
 
-You can find the firmware binary (hackrf_one_usb.bin) in the firmware-bin directory of the latest [release package](https://github.com/mossmann/hackrf/releases/latest) or you can compile your own from the [source](https://github.com/mossmann/hackrf/tree/master/firmware).  For Jawbreaker, use hackrf_jawbreaker_usb.bin.  If you compile from source, the file will be called hackrf_usb_m0.bin.
+You can find the firmware binary (hackrf_one_usb.bin) in the firmware-bin directory of the latest [release package](https://github.com/mossmann/hackrf/releases/latest) or you can compile your own from the [source](https://github.com/mossmann/hackrf/tree/master/firmware).  For Jawbreaker, use hackrf_jawbreaker_usb.bin.  If you compile from source, the file will be called hackrf_usb.bin.
 
 The hackrf_spiflash program is part hackrf-tools.
 
@@ -39,7 +39,7 @@ To start up HackRF One in DFU mode, hold down the DFU button while powering it o
 
 To start up Jawbreaker in DFU mode, short two pins on one of the "BOOT" headers while power is first supplied.  The pins that must be shorted are pins 1 and 2 of header P32 on Jawbreaker.  Header P32 is labeled "P2_8" on most Jawbreakers but may be labeled "2" on prototype units.  Pin 1 is labeled "VCC".  Pin 2 is the center pin.  After DFU boot, you should see VCCLED illuminate and note that 1V8LED does not illuminate.  At this point Jawbreaker is ready to receive firmware over USB.
 
-You should not load firmware with a filename ending in ".bin" over DFU.  Only use a fimware image with a filename ending in ".dfu".
+You should only use a firmware image with a filename ending in ".dfu" over DFU, **not** firmware ending in ".bin".
 
 ## Only if Necessary: Recovering the SPI Flash Firmware
 
