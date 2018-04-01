@@ -1,6 +1,6 @@
 ## Software Tools
 ### GNU Radio
-HackRf can be used with [GNU Radio](https://www.gnuradio.org/) via [gr-osmosdr](https://github.com/osmocom/gr-osmosdr)
+HackRF can be used with [GNU Radio](https://www.gnuradio.org/) via [gr-osmosdr](https://github.com/osmocom/gr-osmosdr)
 
 ### SDR#
 [SDR#](https://airspy.com/download/) is a Windows tool for exploring the spectrum.
