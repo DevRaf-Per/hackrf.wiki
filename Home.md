@@ -28,6 +28,11 @@ Welcome to the HackRF wiki! For project status and information about HackRF hard
 * [Clocking](https://github.com/mossmann/hackrf/wiki/Clocking)
 * [Multiple device hardware level syncronisation](https://github.com/mossmann/hackrf/wiki/Multiple-device-hardware-level-syncronisation)
 
+### Software
+* [Software that supports HackRF](https://github.com/mossmann/hackrf/wiki/Software-Support)
+* [Handling data from HackRF](https://github.com/mossmann/hackrf/wiki/Software-Support)
+* [libHackRF Documentation](https://github.com/mossmann/hackrf/wiki/libHackRF-API)
+
 ## How to Help
 * [Issues](https://github.com/mossmann/hackrf/issues) (Look for enhancements or bugs that interest you.)
 
