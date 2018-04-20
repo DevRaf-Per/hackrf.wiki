@@ -30,7 +30,7 @@ Welcome to the HackRF wiki! For project status and information about HackRF hard
 
 ### Software
 * [Software that supports HackRF](https://github.com/mossmann/hackrf/wiki/Software-Support)
-* [Handling data from HackRF](https://github.com/mossmann/hackrf/wiki/Software-Support)
+* [Handling data from HackRF](https://github.com/mossmann/hackrf/wiki/Software-Support#handling-hackrf-data)
 * [libHackRF Documentation](https://github.com/mossmann/hackrf/wiki/libHackRF-API)
 
 ## How to Help
