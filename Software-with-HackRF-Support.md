@@ -14,6 +14,10 @@ SDR_Radio.com V2 - http://v2.sdr-radio.com/Radios/HackRF.aspx
 
 Universal Radio Hacker (Windows/Linux) - https://github.com/jopohl/urh
 
+QSpectrumAnalyzer - https://github.com/xmikos/qspectrumanalyzer
+
+Spectrum Analyzer GUI for hackrf_sweep for Windows - https://github.com/pavsa/hackrf-spectrum-analyzer
+
 ## Can use HackRF data
 
 Inspectrum https://github.com/miek/inspectrum
