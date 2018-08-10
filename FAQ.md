@@ -220,4 +220,4 @@ Why is a known signal at an incorrect frequency, while adjusting the center freq
 
 ### A:
 
-You are probably using firmware not associated with the CPLD bitstream (firmware). If using the latest git code, first [update the HackRF firmware](../../tree/master/firmware/README), then [install the `host` code](../../tree/master/host/README.md), then [install the CPLD bitstream](../../tree/master/firmware/cpld/README), followed by powering the HackRF down and back up.
+You are probably using firmware not associated with the CPLD bitstream (firmware). If using the latest git code, first [update the HackRF firmware](https://github.com/mossmann/tree/master/firmware/README), then [install the `host` code](https://github.com/mossmann/tree/master/host/README.md), then [install the CPLD bitstream](https://github.com/mossmann/tree/master/firmware/cpld/README), followed by powering the HackRF down and back up.
