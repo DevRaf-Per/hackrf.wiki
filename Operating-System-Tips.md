@@ -1,84 +1,119 @@
 Here are some software setup tips for particular Operating Systems and Linux distributions.
 
-## Ubuntu
+##  Package managers
+We highly recommend that, unless developing or testing new features of HackRF, most users use build systems or package management provided for their operating system.
 
-These instructions were written and tested for both Ubuntu 12.04LTS and Ubuntu 14.04LTS.  You will also need to be familiar with terminal use.  An unofficial [HackRF Ubuntu Setup](https://mborgerson.com/getting-started-with-the-hackrf-one-on-ubuntu-14-04) guide is also available.
+### Linux
+#### Ubuntu / Debian
+`sudo apt install gqrx-sdr`
 
-#### Preparing Your System
+#### Fedora / Red Hat
+`sudo dnf install gnuradio gr-osmosdr hackrf gqrx -y`
 
-First things first, make sure all your current software is up to date<br>
-`$ sudo apt-get update`<br>
-`$ sudo apt-get upgrade -y`
-
-
-#### Installing using a package manager
-Works on Ubuntu version 15.04 'Vivid' and later.<br>
-    `$ sudo apt-get install gqrx-sdr`<br>
-This will install gnuradio, gnuradio-companion, gqrx as main programs and support for HackRF, USRP, RTL-stick. 
-
-
-#### Installing using PyBOMBS
-
-1. Clone [PyBOMBS](http://gnuradio.org/pybombs) in your home directory and start the app store:<br>
-     ```$ git clone https://github.com/pybombs/pybombs.git && cd pybombs && ./app_store.py```
-2. You will be prompted for a dozen parameters (gituser, prefix, ...), press Enter to keep their default values.
-3. The script will open the App Store GUI window. Install the `gnuradio` recipe by clicking on its icon. The window will freeze during compilation and installation. **Note:** This step may take a few hours to complete.
-4. The script will end with the line `installation ok via: src` or `Writing "/home/<user>/.volk/volk_config"...`
-5. Repeat the last step for the `hackrf` recipe.
-6. After closing the app store run: ```$ ./pybombs env```<br>
-7. The output tells you to run something similar to `source /home/<user>/target/setup_env.sh`, do it.
-8. Add this same line to the end of your `/home/<user>/.bashrc` file.
-9. Launch GRC: ```$ gnuradio-companion```
-
-**Troubleshooting:** [GNU Radio Installation Instructions] (https://github.com/gnuberries/raspberry-radio/wiki/GNU-Radio-Installation-Instructions-(for-desktop-or-notebook))
-
-#### Installing GNU Radio manually
-
-Note: These instructions use the older build-gnuradio instead of the newer [PyBOMBS](http://gnuradio.org/pybombs). Either should work fine.
-
-1. Create a directory to hold all the files needed to build the supporting software. In this example we will create a directory called **hackrf_files** under our home folder:<br>
-`$ mkdir ~/hackrf_files`
-2. Download a copy of Marcus D. Leech's fantastic GNU radio setup script.  You can find it here:<br> http://www.sbrac.org/files/build-gnuradio
-3. Save the script to ~/hackrf_files/build-gnuradio.sh
-4. Give the script execution permission<br>
-`$ chmod 744 ~/hackrf_files/build-gnuradio.sh`
-5. Execute the script using ~/hackrf_files/build-gnuradio.sh and follow the prompts<br>**WARNING: This step may very well take a few hours to complete!**
-
-#### Installing HackRF Tools manually
-
-If you used the above steps to install GNU Radio, simply do the following to build and install the HackRF tools:
-```
-cd ~/hackrf_files && git clone https://github.com/mossmann/hackrf.git
-cd ~/hackrf_files/hackrf/host && mkdir build && cd build && cmake .. && make && sudo make install && sudo ldconfig
-```
-## OS X (10.5+) with MacPorts
-
-```
-sudo port install gr-osmosdr
-```
-## OS X (10.5+) using Homebrew
-https://github.com/andresv/homebrew-gnuradio
-
-## Gentoo Linux
-
+#### Gentoo Linux
 ```
 emerge hackrf-tools
 USE="hackrf" emerge gr-osmosdr
 ```
 
-## Arch Linux
-
+#### Arch Linux
 ```
 pacman -S gnuradio gnuradio-osmosdr
 pacman -S gnuradio-companion
 ```
-## Fedora Linux
-There is no need to build gnuradio, gr-osmosdr or libhackrf. Fedora upstream package already provides them out-of-box.
 
-```bash
-sudo dnf install gnuradio gr-osmosdr hackrf gqrx -y
+### OS X (10.5+)
+#### MacPorts
+`sudo port install gr-osmosdr`
+
+#### Homebrew
+`brew install gr-osmosdr`
+
+### Windows
+Binaries are provided as part of the PothosSDR project, they can be downloaded [here](http://downloads.myriadrf.org/builds/PothosSDR/?C=M;O=D)
+
+### FreeBSD
+You can use the binary package:
+`# pkg install hackrf`
+
+You can build and install from ports:
+```
+# cd /usr/ports/comms/hackrf
+# make install
 ```
 
-## other Linux distributions
+## Building from source
 
-If your distribution is based on RPM or DEB, then easiest is to use [PyBOMBS](http://gnuradio.org/pybombs) to automatically compile and install libhackrf, gr-osmosdr, and GNU Radio from source.
+### Linux / OS X / *BSD
+
+#### Preparing Your System
+First of all, make sure that your system is up to date using your operating system provided update method.
+
+### Installing using PyBOMBS
+The GNU Radio project has a [build system](https://www.gnuradio.org/blog/pybombs-the-what-the-how-and-the-why) that covers the core libraries, drivers for SDR hardware, and many out of tree modules.  PyBOMBs will take care of installing dependencies for you.
+
+### Building HackRF tools from source
+Acquire the source for the HackRF tools from either a [release archive](https://github.com/mossmann/hackrf/releases) or git:
+`git clone https://github.com/mossmann/hackrf.git`
+
+Once you have the source downloaded, the host tools can be built as follows:
+```
+cd hackrf/host
+mkdir build
+cd build
+cmake ..
+make
+sudo make install
+sudo ldconfig
+```
+
+If you have HackRF hardware, you may need to [update the firmware](https://github.com/mossmann/hackrf/wiki/Updating-Firmware) to match the host tools versions.
+
+
+### Windows
+#### Prerequisites for Cygwin, MinGW, or Visual Studio
+
+* cmake-2.8.12.1 or later from http://www.cmake.org/cmake/resources/software.html
+* libusbx-1.0.18 or later from http://sourceforge.net/projects/libusbx/files/latest/download?source=files
+* fftw-3.3.5 or later from http://www.fftw.org/install/windows.html
+* Install Windows driver for HackRF hardware or use Zadig see http://sourceforge.net/projects/libwdi/files/zadig
+  - If you want to use Zadig select HackRF USB device and just install/replace it with WinUSB driver.
+
+>**Note for Windows build:**
+ You shall always execute hackrf-tools from Windows command shell and not from Cygwin or MinGW shell because on Cygwin/MinGW Ctrl+C is not managed correctly and especially for hackrf_transfer the Ctrl+C (abort) will not stop correctly and will corrupt the file.
+
+#### For Visual Studio 2015 x64
+Create library definition for MSVC to link to
+`C:\fftw-3.3.5-dll64> lib /machine:x64 /def:libfftw3f-3.def`
+
+```
+c:\hackrf\host\build> cmake ../ -G "Visual Studio 14 2015 Win64" \
+-DLIBUSB_INCLUDE_DIR=c:\libusb-1.0.21\libusb \
+-DLIBUSB_LIBRARIES=c:\libusb-1.0.21\MS64\dll\lib\libusb-1.0.lib \
+-DTHREADS_PTHREADS_INCLUDE_DIR=c:\pthreads-w32-2-9-1-release\Pre-built.2\include \
+-DTHREADS_PTHREADS_WIN32_LIBRARY=c:\pthreads-w32-2-9-1-release\Pre-built.2\lib\x64\pthreadVC2.lib \
+-DFFTW_INCLUDES=C:\fftw-3.3.5-dll64 \
+-DFFTW_LIBRARIES=C:\fftw-3.3.5-dll64\libfftw3f-3.lib
+```
+
+CMake will produce a solution file named `HackRF.sln` and a series of
+project files which can be built with msbuild as follows:
+`c:\hackrf\host\build> msbuild HackRF.sln`
+
+#### Cygwin
+```
+mkdir host/build
+cd host/build
+cmake ../ -G "Unix Makefiles" -DCMAKE_LEGACY_CYGWIN_WIN32=1 -DLIBUSB_INCLUDE_DIR=/usr/local/include/libusb-1.0/
+make
+make install
+```
+
+#### MinGW
+```
+mkdir host/build
+cd host/build
+cmake ../ -G "MSYS Makefiles" -DLIBUSB_INCLUDE_DIR=/usr/local/include/libusb-1.0/
+make
+make install
+```
