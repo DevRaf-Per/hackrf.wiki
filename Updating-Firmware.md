@@ -12,7 +12,7 @@ To update the firmware on a working HackRF One, use the hackrf_spiflash program:
 
 You can find the firmware binary (hackrf_one_usb.bin) in the firmware-bin directory of the latest [release package](https://github.com/mossmann/hackrf/releases/latest) or you can compile your own from the [source](https://github.com/mossmann/hackrf/tree/master/firmware).  For Jawbreaker, use hackrf_jawbreaker_usb.bin.  If you compile from source, the file will be called hackrf_usb.bin.
 
-The hackrf_spiflash program is part hackrf-tools.
+The hackrf_spiflash program is part of hackrf-tools.
 
 When writing a firmware image to SPI flash, be sure to select firmware with a filename ending in ".bin".
 
