@@ -26,7 +26,7 @@ Welcome to the HackRF wiki! For project status and information about HackRF hard
 * [Hardware Components](https://github.com/mossmann/hackrf/wiki/Hardware-Components)
   * [Block Diagrams](wiki/Hardware-Components#block-diagrams)
 * [Clocking](https://github.com/mossmann/hackrf/wiki/Clocking)
-* [Multiple device hardware level syncronisation](https://github.com/mossmann/hackrf/wiki/Multiple-device-hardware-level-syncronisation)
+* [Multiple device hardware level synchronization](https://github.com/mossmann/hackrf/wiki/Multiple-device-hardware-level-synchronization)
 
 ### Software
 * [Software that supports HackRF](https://github.com/mossmann/hackrf/wiki/Software-Support)
