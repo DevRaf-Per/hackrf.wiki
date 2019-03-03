@@ -29,6 +29,13 @@ Then:
 
 After a few seconds, three LEDs should start blinking.  This indicates that the CPLD has been programmed successfully.  Reset the HackRF device by pressing the RESET button or by unplugging it and plugging it back in.
 
+In an upcoming firmware/tools release (some time in 2019), you can check the version of the CPLD flash. The hackrf_info command will print a CRC32 "checksum" value that can be used to compare against these values from prior firmware releases:
+
+Release   | CRC32
+----------|-----------
+2017.02.1 | 0x8b150ff6
+2018.01.1 | 0x8b150ff6
+
 ## Only if Necessary: DFU Boot
 
 DFU boot mode is normally only needed if the firmware is not working properly or has never been installed.
