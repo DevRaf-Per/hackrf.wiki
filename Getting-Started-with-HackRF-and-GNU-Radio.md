@@ -10,7 +10,7 @@ To verify that your HackRF is detected, type `hackrf_info` at the command line. 
 
 You can type `startx` at the command line to launch a desktop environment.  Accept the "default config" in the first dialog box.  The desktop environment is useful for GNU Radio Companion and other graphical applications but is not required for basic operations such as firmware updates.
 
-Now you can use programs such as gnuradio-companion or gqrx to start experimenting with your HackRF.  Try the Examples below.  If you are new to GNU Radio, an excellent place to start is with the [SDR with HackRF](http://greatscottgadgets.com/sdr/) video series or with the [GNU Radio guided tutorials](http://gnuradio.org/redmine/projects/gnuradio/wiki/Guided_Tutorials).
+Now you can use programs such as gnuradio-companion or gqrx to start experimenting with your HackRF.  Try the Examples below.  If you are new to GNU Radio, an excellent place to start is with the [SDR with HackRF](http://greatscottgadgets.com/sdr/) video series or with the [GNU Radio guided tutorials](https://wiki.gnuradio.org/index.php/Tutorials).
 
 **Alternative: GNU Radio Live SDR Environment**
 
