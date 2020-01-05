@@ -12,8 +12,8 @@ We highly recommend that, unless developing or testing new features of HackRF, m
 
 #### Gentoo Linux
 ```
-emerge hackrf-tools
-USE="hackrf" emerge gr-osmosdr
+emerge -a net-wireless/hackrf-tools
+USE="hackrf" emerge -a net-wireless/gr-osmosdr
 ```
 
 #### Arch Linux
