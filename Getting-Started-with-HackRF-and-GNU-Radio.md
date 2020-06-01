@@ -2,7 +2,7 @@ We recommend getting started by watching the [Software Defined Radio with HackRF
 
 ## Try Your HackRF with Pentoo Linux
 
-The easiest way to get started with your HackRF and ensure that it works is to use Pentoo, a Linux distribution with full support for HackRF and GNU Radio.  Download the latest Pentoo .iso image from one of the mirrors listed at [http://pentoo.ch/download/](http://pentoo.ch/download/).  Then burn the .iso to a DVD or use [UNetbootin](http://unetbootin.sourceforge.net/) to install the .iso on a USB flash drive.  Boot your computer using the DVD or USB flash drive to run Pentoo.  Do this natively, not in a virtual machine.  (Unfortunately high speed USB operation invariably fails when people try to run HackRF from a virtual machine.)
+The easiest way to get started with your HackRF and ensure that it works is to use Pentoo, a Linux distribution with full support for HackRF and GNU Radio.  Download the latest Pentoo .iso image from one of the mirrors listed at [http://pentoo.ch/downloads/](http://pentoo.ch/downloads/).  Then burn the .iso to a DVD or use [UNetbootin](http://unetbootin.sourceforge.net/) to install the .iso on a USB flash drive.  Boot your computer using the DVD or USB flash drive to run Pentoo.  Do this natively, not in a virtual machine.  (Unfortunately high speed USB operation invariably fails when people try to run HackRF from a virtual machine.)
 
 Once Pentoo is running, you can immediately use it to [update firmware](https://github.com/mossmann/hackrf/wiki/Updating-Firmware) on your HackRF or use other HackRF command line tools.  For a walkthrough, watch [SDR with HackRF, Lesson 5: HackRF One](http://greatscottgadgets.com/sdr/5/).
 
