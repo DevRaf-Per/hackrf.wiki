@@ -47,3 +47,211 @@ Before you transmit, know your laws.  Jawbreaker has not been tested for complia
 ## Hardware Documentation
 
 Schematic diagram, assembly diagram,and bill of materials can be found at [https://github.com/mossmann/hackrf/tree/master/doc/hardware](https://github.com/mossmann/hackrf/tree/master/doc/hardware)
+
+## Expansion Interface
+
+### LPC
+#### Boot config
+Default boot configuration is SPIFI. Install headers and jumpers (and optionally resistors) to reconfigure.
+
+Pin|P43|P32|P42|P27
+---|---|---|---|---
+1 | VCC | VCC | VCC | VCC
+2 | P2_9 | P2_8 | P1_2 | P1_1
+3 | GND | GND | GND | GND
+
+The table below shows which pins to short per header for a given selection.
+
+Selection|P43|P32|P42|P27
+---|---|---|---|---
+USART0 | 2-3 | 2-3 | 2-3 | 2-3
+SPIFI | 2-3 | 2-3 | 2-3 | 1-2
+USB0 | 2-3 | 1-2 | 2-3 | 1-2
+USSP0 | 2-3 | 1-2 | 1-2 | 1-2
+USART3 | 1-2 | 2-3 | 2-3 | 2-3
+
+#### P19 SPIFI Intercept header
+Traces may be cut to install header and jumpers or use off-board SPI flash.
+
+Pin|Function
+---|--------
+1 | Flash DO
+2 | SPIFI_MISO
+3 | Flash DI
+4 | SPIFI_MOSI
+5 | Flash CLK
+6 | SPIFI_SCK
+7 | Flash CS
+8 | SPIFI_CS
+9 | Flash Hold
+10 | SPIFI_SIO3
+11 | Flash WP
+12 | SPIFI_SIO2
+
+#### P20 GPIO
+
+Pin|Function
+---|--------
+1 | GPIO3_8
+2 | GPIO3_9
+3 | GPIO3_10
+4 | GPIO3_11
+5 | GPIO3_12
+6 | GPIO3_13
+7 | GPIO3_14
+8 | GPIO3_15
+9 | GND
+10 | GND
+
+#### P21 Analog
+
+Pin|Function
+---|--------
+1 | GND
+2 | ADC0_6
+3 | GND
+4 | ADC0_2
+5 | GND
+6 | ADC0_5
+7 | GND
+8 | ADC0_0
+
+#### P22 I2S
+
+Pin|Function
+---|--------
+1 | VCC
+2 | I2S0_TX_SDA
+3 | I2S0_TX_WS
+4 | I2S0_TX_SCK
+5 | I2S0_TX_MCLK
+6 | GND
+
+#### P25 LPC_ISP
+
+Pin|Function
+---|--------
+1 | GND
+2 | ISP
+3 | NC
+4 | U0_RXD
+5 | U0_TXD
+6 | RESET
+
+#### P26 LPC_JTAG
+
+Pin|Function
+---|--------
+1 | VCC
+2 | TMS
+3 | GND
+4 | TCK
+5 | GND
+6 | TDO
+7 | NC
+8 | TDI
+9 | GND
+10 | RESET
+
+#### P28 SD
+
+Pin|Function
+---|--------
+1 | GND
+2 | VCC
+3 | SD_CD
+4 | SD_DAT3
+5 | SD_DAT2
+6 | SD_DAT1
+7 | SD_DAT0
+8 | SD_VOLT0
+9 | SD_CMD
+10 | SD_POW
+11 | SD_CLK
+12 | NC
+
+### CPLD
+
+#### P29 CPLD_JTAG
+
+Pin|Function
+---|--------
+1 | CPLD_TMS
+2 | CPLD_TDI
+3 | CPLD_TDO
+4 | CPLD_TCK
+5 | GND
+6 | NCC
+
+#### P30 BANK2_AUX
+
+Pin|Function
+---|--------
+1 | B2AUX1
+2 | B2AUX2
+3 | B2AUX3
+4 | B2AUX4
+5 | B2AUX5
+6 | B2AUX6
+7 | B2AUX7
+8 | B2AUX8
+9 | B2AUX9
+10 | B2AUX10
+11 | B2AUX11
+12 | B2AUX12
+13 | B2AUX13
+14 | B2AUX14
+15 | B2AUX15
+16 | B2AUX16
+
+#### P31 BANK1_AUX
+
+Pin|Function
+---|--------
+1 | B1AUX9 
+2 | B1AUX10
+3 | B1AUX11
+4 | B1AUX12
+5 | B1AUX13
+6 | B1AUX14
+7 | B1AUX15
+8 | B1AUX16
+9 | GND
+10 | GND
+
+### External clock
+
+#### P2 CLKOUT
+Install C165 and R92 as necessary to match output. For CMOS output, install 0 ohm resistor in place of C165; do not install R92
+
+Pin|Function
+---|--------
+1 | CLKOUT
+2 | GND
+3 | GND
+4 | GND
+5 | GND
+
+#### P16 CLKIN
+Install C118, C164, R45, R84 and R85 as necessary to match input.
+
+For CMOS input, install 0 ohm resistors in place of C118 and C164; do not install R45, R84, or R85.
+
+Pin|Function
+---|--------
+1 | CLKIN
+2 | GND
+3 | GND
+4 | GND
+5 | GND
+
+#### P17 CLKIN_JMP
+Cut P17 short (trace) to enable external clock input. If short is cut, a jumper should be used on P17 at all times when an external clock is not connected to P16.
+
+Pin|Function
+---|--------
+1 | GND
+2 | CLKIN
+
+### More
+Additional headers are available. See the [board files](https://github.com/mossmann/hackrf/tree/master/hardware/jawbreaker) for additional details.
