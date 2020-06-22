@@ -234,7 +234,7 @@ Currently 8-20MHz - either as a fraction, i.e. freq 20000000hz divider 2 ->
 
 **Returns:**
 ### HackRF Set Amp Enable
-Toggle the antenna port power for external amplifiers.
+Enable the RX/TX RF amplifier
 
 **Syntax:** `int hackrf_set_amp_enable(hackrf_device* device, const uint8_t value)`
 
@@ -242,7 +242,7 @@ Toggle the antenna port power for external amplifiers.
 
 `device` - A pointer to the `hackrf_device` handle
 
-`value` - 1 to enable port power, 0 to disable
+`value` - 1 to enable amplifier, 0 to disable
 
 **Returns:**
 
